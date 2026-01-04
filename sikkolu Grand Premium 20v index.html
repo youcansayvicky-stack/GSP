@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SIKKOLU GRAND | Ultra Luxury Dining</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root { --gold: #FFD700; --dark-gold: #B8860B; --dark: #030303; --rich-black: #080808; --gold-faded: rgba(255, 215, 0, 0.1); }
+        
+        /* Unique Luxury Reveal Loader */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--dark); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            animation: slideAway 1.2s cubic-bezier(0.8, 0, 0.2, 1) forwards; animation-delay: 3s;
+        }
+        .welcome-box {
+            border: 2px solid var(--gold); padding: 50px 80px; text-align: center;
+            position: relative; opacity: 0; transform: scale(0.8);
+            animation: boxEntry 1.2s ease forwards; animation-delay: 0.5s;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.1);
+        }
+        .welcome-text-top { font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 10px; color: #888; margin-bottom: 15px; text-transform: uppercase; }
+        .welcome-text-main { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--gold); letter-spacing: 15px; text-transform: uppercase; font-weight: 700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+        .loader-bar { width: 0; height: 1px; background: var(--gold); margin-top: 25px; animation: expandBar 2.2s ease-in-out forwards; animation-delay: 1.2s; }
+
+        @keyframes boxEntry { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes expandBar { from { width: 0; } to { width: 100%; } }
+        @keyframes slideAway { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.1); visibility: hidden; } }
+
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--dark); color: #fff; scroll-behavior: smooth; overflow-x: hidden; }
+        .premium-font { font-family: 'Cormorant Garamond', serif; }
+        
+        /* Vibrant Metallic Gold Animation */
+        .gold-vibrant {
+            background: linear-gradient(to right, #b8860b 0%, #ffd700 25%, #ffffff 50%, #ffd700 75%, #b8860b 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shineText 4s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+        }
+        @keyframes shineText { to { background-position: 200% center; } }
+
+        .hero-title-anim { animation: tracking-in-expand 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) both; animation-delay: 3.8s; letter-spacing: 15px; }
+        @keyframes tracking-in-expand { 0% { letter-spacing: -0.5em; opacity: 0; } 40% { opacity: 0.6; } 100% { opacity: 1; } }
+
+        .glass-nav { transition: 0.5s; z-index: 1000; }
+        .nav-scrolled { background: rgba(0,0,0,0.98); padding: 10px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.3); }
+
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+
+        .menu-card { 
+            background: var(--rich-black); border: 1px solid #1a1a1a; transition: all 0.4s ease; 
+        }
+        .menu-card:hover { 
+            border-color: var(--gold); box-shadow: 0 0 25px rgba(255, 215, 0, 0.2); transform: translateY(-5px);
+        }
+        .selected-anim { background: rgba(255, 215, 0, 0.05); border-color: var(--gold) !important; }
+
+        .order-btn-nav {
+            background: linear-gradient(45deg, #ffd700, #b8860b);
+            background-size: 200% auto; color: #000; font-weight: 900;
+            padding: 12px 28px; border-radius: 2px; text-transform: uppercase; letter-spacing: 2px;
+            transition: 0.4s; font-size: 10px; animation: moveShine 3s infinite linear;
+        }
+        @keyframes moveShine { to { background-position: 200% center; } }
+        .order-btn-nav:hover { background: #fff; box-shadow: 0 0 30px rgba(255,255,255,0.6); }
+
+        .checkout-input {
+            background: #0a0a0a !important; border: 1px solid #222 !important; color: #FFD700 !important;
+            padding: 15px; border-radius: 4px; width: 100%; outline: none; transition: 0.3s; font-weight: 600;
+        }
+        .checkout-input:focus { border-color: var(--gold) !important; background: #111 !important; }
+
+        .cat-btn { transition: 0.4s ease; color: #888; position: relative; }
+        .cat-btn.active { color: var(--gold) !important; transform: scale(1.05); }
+        .cat-btn.active::after { content: ''; position: absolute; bottom: -5px; left: 20%; width: 60%; height: 2px; background: var(--gold); }
+
+        .payment-pill { border: 1px solid #222; transition: 0.4s; cursor: pointer; background: #0a0a0a; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .payment-pill.active { border-color: var(--gold); background: var(--gold-faded); }
+
+        .toast { position: fixed; top: 120px; right: -500px; background: var(--gold); color: #000; padding: 18px 45px; font-weight: 900; z-index: 10000; transition: 0.8s; }
+        .toast.show { right: 30px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="welcome-box">
+            <div class="welcome-text-top">WELCOME TO</div>
+            <div class="welcome-text-main">THE SIKKOLU GRAND</div>
+            <div class="loader-bar"></div>
+        </div>
+        <div class="mt-8 text-[11px] tracking-[6px] opacity-60 uppercase text-white animate-pulse">Experience Royalty</div>
+    </div>
+
+    <div id="toast" class="toast uppercase">Item Added 👑</div>
+
+    <header class="p-6 fixed w-full glass-nav flex justify-between items-center" id="navbar">
+        <h1 class="premium-font text-xl md:text-2xl gold-vibrant font-bold ml-4 md:ml-10 uppercase tracking-widest">SIKKOLU GRAND RESTAURANT</h1>
+        <div class="flex items-center gap-4 md:gap-8 mr-4 md:mr-10">
+            <button onclick="showCart()" class="relative p-2 transform transition hover:scale-110" id="cart-trigger">
+                <svg class="w-10 h-10 text-[#FFD700]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                <span id="cart-count" class="absolute top-1 right-1 bg-white text-black text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full shadow-lg">0</span>
+            </button>
+            <a href="tel:6300287013" class="order-btn-nav hidden md:block">ORDER NOW</a>
+        </div>
+    </header>
+
+    <section class="hero-section text-center px-4">
+        <h3 class="uppercase tracking-[15px] text-[10px] md:text-xs mb-6 text-gold opacity-90 font-bold">The Ultimate Dining Legacy</h3>
+        <h2 class="premium-font text-6xl md:text-9xl mb-8 gold-vibrant font-extrabold hero-title-anim uppercase">SIKKOLU GRAND</h2>
+        <p class="max-w-xl mx-auto italic text-gray-300 font-light mb-12 tracking-[6px] uppercase text-[10px]">Pure Heritage • Liquid Gold Flavors</p>
+        <button onclick="document.getElementById('menu-anchor').scrollIntoView({behavior: 'smooth'})" class="order-btn-nav px-12 py-5 !text-[12px]">EXPLORE THE ROYAL MENU</button>
+    </section>
+
+    <div id="menu-anchor" class="pt-1"></div>
+    <nav class="sticky top-0 bg-[#050505] py-10 z-[90] border-b border-gray-900 overflow-x-auto no-scrollbar shadow-2xl">
+        <div class="max-w-7xl mx-auto flex justify-start md:justify-center gap-10 px-6">
+            <button onclick="filterMenu('veg-starter', this)" class="cat-btn active whitespace-nowrap px-6 py-2 text-[11px] font-bold uppercase tracking-widest">Veg Starters</button>
+            <button onclick="filterMenu('nonveg-starter', this)" class="cat-btn whitespace-nowrap px-6 py-2 text-[11px] font-bold uppercase tracking-widest">Non-Veg Starters</button>
+            <button onclick="filterMenu('veg-main', this)" class="cat-btn whitespace-nowrap px-6 py-2 text-[11px] font-bold uppercase tracking-widest">Veg Main Course</button>
+            <button onclick="filterMenu('nonveg-main', this)" class="cat-btn whitespace-nowrap px-6 py-2 text-[11px] font-bold uppercase tracking-widest">Non-Veg Main Course</button>
+            <button onclick="filterMenu('desserts', this)" class="cat-btn whitespace-nowrap px-6 py-2 text-[11px] font-bold uppercase tracking-widest">Desserts</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12" id="menu-container"></main>
+
+    <div id="cart-modal" class="fixed inset-0 bg-black z-[2000] hidden overflow-y-auto">
+        <div class="max-w-6xl mx-auto p-6 md:p-20">
+            <div class="flex justify-between items-center mb-16 border-b border-gray-800 pb-12">
+                <h2 class="premium-font text-5xl gold-vibrant uppercase tracking-tighter">Your Selection</h2>
+                <button onclick="hideCart()" class="text-6xl font-light hover:text-gold transition">&times;</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+                <div id="cart-items" class="space-y-6"></div>
+
+                <div class="bg-[#050505] p-12 border border-gray-900 rounded shadow-2xl">
+                    <h3 class="premium-font text-3xl mb-12 gold-vibrant uppercase tracking-widest text-center">Place Order</h3>
+                    <form id="checkout-form" class="space-y-8">
+                        <div class="space-y-4">
+                            <input type="text" id="cust_name" placeholder="Customer Name" required class="checkout-input">
+                            <input type="email" id="cust_email" placeholder="Customer Email" required class="checkout-input">
+                            <textarea id="cust_addr" placeholder="Full Delivery Address" required class="checkout-input h-32"></textarea>
+                        </div>
+
+                        <div class="mt-12">
+                            <h4 class="text-[10px] font-black uppercase tracking-[4px] text-gray-500 mb-6">Payment Mode</h4>
+                            <div class="grid grid-cols-3 gap-4 mb-8">
+                                <div id="btn-upi" class="payment-pill active p-4 text-center rounded" onclick="setPay('upi')">
+                                    <span class="text-[10px] font-bold uppercase tracking-widest">UPI</span>
+                                </div>
+                                <div id="btn-card" class="payment-pill p-4 text-center rounded" onclick="setPay('card')">
+                                    <span class="text-[10px] font-bold uppercase tracking-widest">CARD</span>
+                                </div>
+                                <div id="btn-cod" class="payment-pill p-4 text-center rounded" onclick="setPay('cod')">
+                                    <span class="text-[10px] font-bold uppercase tracking-widest">COD</span>
+                                </div>
+                            </div>
+                            <div id="upi-box" class="space-y-4">
+                                <select class="checkout-input text-xs">
+                                    <option>Select Platform (PhonePe / GPay / Cred)</option>
+                                    <option>PhonePe</option>
+                                    <option>Google Pay</option>
+                                    <option>Cred / Paytm</option>
+                                </select>
+                                <input type="text" placeholder="Enter UPI ID" class="checkout-input text-xs">
+                            </div>
+                            <div id="card-box" class="hidden space-y-4 p-4 border border-gray-800 rounded bg-[#0a0a0a]">
+                                <input type="text" placeholder="Card Number" class="checkout-input text-xs tracking-widest">
+                                <div class="flex gap-2">
+                                    <input type="text" placeholder="MM/YY" class="checkout-input text-xs">
+                                    <input type="password" placeholder="CVV" class="checkout-input text-xs">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-4xl premium-font gold-vibrant py-10 border-y border-gray-900 mt-12 text-center uppercase font-bold">
+                            Total: ₹<span id="total-price" class="text-white">0</span>
+                        </div>
+                        <button type="submit" class="w-full order-btn-nav py-8 !text-[14px]">CONFIRM ROYAL ORDER</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-40 bg-black py-32 border-t border-gray-900 text-center">
+        <h2 class="premium-font text-4xl md:text-5xl gold-vibrant mb-6 tracking-[10px] uppercase font-bold">SIKKOLU GRAND RESTAURANT</h2>
+        <p class="text-gray-500 text-[11px] tracking-[8px] mb-20 uppercase font-semibold">Srikakulam • Andhra Pradesh</p>
+        <p class="text-[11px] text-gray-500 uppercase tracking-widest mb-10 font-light">Experience Designed By</p>
+        
+        <h4 class="gold-vibrant text-2xl md:text-5xl uppercase font-extrabold tracking-[10px] leading-tight">BALAPRASAD</h4>
+    </footer>
+
+    <script>
+        const menuData = [
+            { id: 1, name: "Manchuria", price: 200, cat: "veg-starter" },
+            { id: 2, name: "Crispy Corn", price: 260, cat: "veg-starter" },
+            { id: 3, name: "Baby Corn", price: 300, cat: "veg-starter" },
+            { id: 4, name: "Chilli Paneer", price: 360, cat: "veg-starter" },
+            { id: 5, name: "Chilli Chicken", price: 280, cat: "nonveg-starter" },
+            { id: 6, name: "Chicken Majesty", price: 300, cat: "nonveg-starter" },
+            { id: 7, name: "Chicken 65", price: 320, cat: "nonveg-starter" },
+            { id: 8, name: "Andhra Sikkolu Specials Pualo (2 M)", price: 380, cat: "veg-main" },
+            { id: 9, name: "Veg Biryani", price: 180, cat: "veg-main" },
+            { id: 10, name: "Veg Fried Rice", price: 160, cat: "veg-main" },
+            { id: 11, name: "Chicken Dum Zafrani Biryani", price: 280, cat: "nonveg-main" },
+            { id: 12, name: "Mughalai Biryani", price: 320, cat: "nonveg-main" },
+            { id: 13, name: "Andhra Special Sikkolu Biryani (2 M)", price: 480, cat: "nonveg-main" },
+            { id: 14, name: "Chicken Lollipop Biryani", price: 290, cat: "nonveg-main" },
+            { id: 15, name: "Chicken Fry Biryani", price: 300, cat: "nonveg-main" },
+            { id: 16, name: "Mutton Special Biryani", price: 460, cat: "nonveg-main" },
+            { id: 17, name: "Rasmalai", price: 160, cat: "desserts" },
+            { id: 18, name: "Gulabi Jamun Ice Cream", price: 140, cat: "desserts" },
+            { id: 19, name: "Apricot Delight", price: 240, cat: "desserts" },
+            { id: 20, name: "Kunafa Special", price: 370, cat: "desserts" }
+        ];
+
+        let cart = [];
+
+        function filterMenu(cat, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+            menuData.filter(i => i.cat === cat).forEach(item => {
+                container.innerHTML += `
+                    <div id="card-${item.id}" class="menu-card p-12 text-center group rounded-none">
+                        <h3 class="premium-font text-3xl mb-4 group-hover:text-gold transition uppercase tracking-widest">${item.name}</h3>
+                        <div class="h-[1px] w-0 group-hover:w-20 bg-gold mx-auto mb-8 transition-all duration-500 opacity-50"></div>
+                        <p class="gold-vibrant text-2xl font-bold mb-12 tracking-tighter">₹${item.price}</p>
+                        <button onclick="addToCart(${item.id})" class="border border-gold text-gold px-10 py-3 text-[10px] font-bold uppercase hover:bg-gold hover:text-black transition tracking-[3px]">Select Item</button>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(id) {
+            const item = menuData.find(i => i.id === id);
+            const exists = cart.find(i => i.id === id);
+            if(exists) exists.qty++; else cart.push({...item, qty: 1});
+            updateCartUI();
+            showToast(`${item.name} Added`);
+            const card = document.getElementById(`card-${id}`);
+            card.classList.add('selected-anim');
+            setTimeout(() => card.classList.remove('selected-anim'), 600);
+            const icon = document.getElementById('cart-trigger');
+            icon.classList.add('scale-125');
+            setTimeout(() => icon.classList.remove('scale-125'), 300);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.reduce((s, i) => s + i.qty, 0);
+            const list = document.getElementById('cart-items');
+            list.innerHTML = '';
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                list.innerHTML += `
+                    <div class="flex justify-between items-center p-8 border border-gray-900 bg-[#050505] rounded shadow-xl">
+                        <div><p class="premium-font text-2xl uppercase gold-vibrant font-bold">${item.name}</p><p class="text-[10px] text-gray-500 tracking-widest mt-1 uppercase font-semibold">₹${item.price} Each</p></div>
+                        <div class="flex items-center gap-8">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-10 h-10 border border-gray-800 flex items-center justify-center hover:border-gold transition rounded-full text-lg">-</button>
+                            <span class="font-bold text-xl">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-10 h-10 border border-gray-800 flex items-center justify-center hover:border-gold transition rounded-full text-lg">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('total-price').innerText = total;
+        }
+
+        function setPay(type) {
+            document.querySelectorAll('.payment-pill').forEach(el => el.classList.remove('active'));
+            document.getElementById('btn-' + type).classList.add('active');
+            document.getElementById('upi-box').classList.toggle('hidden', type !== 'upi');
+            document.getElementById('card-box').classList.toggle('hidden', type !== 'card');
+            document.getElementById('cod-box').classList.toggle('hidden', type !== 'cod');
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            item.qty += delta;
+            if(item.qty < 1) cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast'); t.innerText = msg; t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function showCart() { document.getElementById('cart-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+        function hideCart() { document.getElementById('cart-modal').classList.add('hidden'); document.body.style.overflow = 'auto'; }
+
+        document.getElementById('checkout-form').onsubmit = (e) => {
+            e.preventDefault();
+            const name = document.getElementById('cust_name').value;
+            const items = cart.map(i => `${i.qty}x ${i.name}`).join('\n');
+            alert(`THANK YOU FOR YOUR ORDER!\n\nFrom: SIKKOLU GRAND RESTAURANT\n\nDear Customer ${name},\nYour order has been received:\n\n${items}\n\nOur royal team will deliver your feast shortly.\n\nEnjoy your meal! 👑`);
+            cart = []; updateCartUI(); hideCart();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            setTimeout(() => { location.reload(); }, 500);
+        }
+
+        window.onscroll = function() {
+            const nav = document.getElementById('navbar');
+            if (nav && window.scrollY > 150) { nav.classList.add('nav-scrolled'); }
+            else if (nav) { nav.classList.remove('nav-scrolled'); }
+        };
+
+        filterMenu('veg-starter', document.querySelector('.cat-btn'));
+    </script>
+</body>
+</html>
